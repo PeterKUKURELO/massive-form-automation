@@ -3,7 +3,7 @@ import os
 import asyncio
 import time
 from excel_reader import leer_excel
-from utils import generar_fecha_lima, formatear_fecha_selva, generar_correo
+from utils import generar_fecha_lima, formatear_fecha_selva, resolver_correo
 from config import (
     MAX_REGISTROS, BATCH_SIZE, BATCH_DELAY, FORM_URL,
     SELENIUM_TIMEOUT, FORM_DELAY, CHROME_OPTIONS, SCREENSHOTS_DIR
@@ -124,7 +124,7 @@ def enviar_formulario_con_driver(driver, registro):
         ).select_by_value("10127")
 
         # Contacto
-        correo = generar_correo(registro["Numero"])
+        correo = resolver_correo(registro["Numero"], registro.get("Correo"))
         driver.find_element(By.NAME, "sgE-6972673-1-53").send_keys(correo)
         driver.find_element(By.NAME, "sgE-6972673-1-54").send_keys(registro["Numero"])
 

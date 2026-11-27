@@ -48,6 +48,7 @@ El archivo Excel debe contener las siguientes columnas:
 | Zona | LIMA o SELVA |
 | Es Primer Hijo | SI o NO |
 | Fecha de Nacimiento | Fecha en formato Excel |
+| Correo | Opcional; si está vacío se genera `{Número Celular}@nogmail.com` |
 
 ## 🔧 Instalación
 
@@ -137,7 +138,7 @@ El sistema proporciona feedback en tiempo real:
 - Requiere Chrome instalado en el sistema
 - ChromeDriver debe coincidir con la versión de Chrome
 - Los archivos Excel se guardan temporalmente en `excel_files/`
-- El sistema genera correos ficticios usando el formato `{numero}@nogmail.com`
+- El sistema usa el valor opcional de `Correo`; si está vacío, genera `{numero}@nogmail.com`
 
 ## 🤝 Contribución
 

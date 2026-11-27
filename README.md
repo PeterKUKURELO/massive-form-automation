@@ -117,7 +117,7 @@ curl -X POST "http://localhost/api/upload/" \
 <details>
 <summary><strong>📦 Excel Input Contract</strong></summary>
 
-The backend expects these exact column names:
+The backend expects these required column names and supports optional `Correo`:
 
 | Exact header | Meaning |
 | --- | --- |
@@ -127,20 +127,16 @@ The backend expects these exact column names:
 | `Zona` | Operational zone |
 | `Es Primer Hijo` | `SI` or `NO` |
 | `Fecha de Nacimiento` | Valid Excel date |
+| `Correo` | Optional email; if empty, the automatic email is generated |
 
-If a header does not match exactly, parsing will fail.
+If a required header does not match exactly, parsing will fail.
 
 Example rows:
 
 ```csv
-Nombre,Apellido,Número Celular,Zona,Es Primer Hijo,Fecha de Nacimiento
-Camila,Rojas,987111111,LIMA,SI,2024-01-15
-Mateo,Quispe,987222222,CUSCO,NO,2024-02-10
-Valeria,Chavez,987333333,CHICLAYO,SI,2024-03-05
-Luciano,Paredes,987444444,SELVA,NO,2024-04-20
-Mariana,Delgado,987555555,LIMA,NO,2024-05-12
-Thiago,Huaman,987666666,CUSCO,SI,2024-06-18
-Ariana,Soto,987777777,PIURA,NO,2024-07-09
+Nombre,Apellido,Número Celular,Zona,Es Primer Hijo,Fecha de Nacimiento,Correo
+Camila,Rojas,987111111,LIMA,SI,2024-01-15,camila@gmail.com
+Mateo,Quispe,987222222,CUSCO,NO,2024-02-10,
 ```
 
 </details>
@@ -172,7 +168,7 @@ Additional rules:
 - 🧠 Non-Lima zones use `Fecha de Nacimiento` from the Excel file.
 - 🧠 Lima zones always force the equivalent of the "first child" option.
 - 🧠 Other zones respect the `Es Primer Hijo` value.
-- 🧠 Email is generated automatically as `${Numero}@nogmail.com`.
+- 🧠 If `Correo` is present, that value is submitted; otherwise `${Numero}@nogmail.com` is generated.
 
 </details>
 
